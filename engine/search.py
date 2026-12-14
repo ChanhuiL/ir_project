@@ -1,3 +1,4 @@
+import ir_datasets
 
 documents = [
     {
@@ -16,6 +17,12 @@ documents = [
         "content": "정보검색에서 사용하는 랭킹 알고리즘입니다."
     }
 ]
+# documents = ir_datasets.load("wikir/en1k")
+
+def doc():
+    return {
+        "count": documents.count
+    }
 
 
 def search(query):

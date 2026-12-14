@@ -23,6 +23,7 @@
             {% for doc in results %}
                 <div class="result">
                     <h3>{{ doc.title }}</h3>
+                    <p>{{ doc.id }}</p>
                     <p>{{ doc.content }}</p>
                 </div>
             {% else %}
