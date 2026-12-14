@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Engine</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Search Engine</h1>
+
+        <form action="/" method="GET">
+            <input type="text" name="q"
+                   value="{{ query }}"
+                   placeholder="검색어를 입력하세요">
+            <button type="submit">검색</button>
+        </form>
+
+        {% if query %}
+            <p>검색 결과: {{ results|length }}건</p>
+
+            {% for doc in results %}
+                <div class="result">
+                    <h3>{{ doc.title }}</h3>
+                    <p>{{ doc.content }}</p>
+                </div>
+            {% else %}
+                <p>검색 결과가 없습니다.</p>
+            {% endfor %}
+        {% endif %}
+    </main>
+</body>
+</html>
