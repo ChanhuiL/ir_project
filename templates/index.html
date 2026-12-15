@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -10,20 +11,46 @@
     <main class="container">
         <h1>Search Engine</h1>
 
-        <form action="/" method="GET">
-            <input type="text" name="q"
-                   value="{{ query }}"
-                   placeholder="검색어를 입력하세요">
-            <button type="submit">검색</button>
-        </form>
+        <div class="search-header">
+
+            <form class="search-form" action="/" method="GET">
+                <input type="text" name="q"
+                       value="{{ query }}"
+                       placeholder="검색어를 입력하세요">
+                <button type="submit">검색</button>
+            </form>
+
+            <aside class="search-stats">
+                <div class="stat-row">
+                    <span>전체 문서</span>
+                    <strong>{{ "{:,}".format(total_docs) }}건</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>검색 결과</span>
+                    <strong>{{ "{:,}".format(result_count) }}건</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>검색 시간</span>
+                    <strong>
+                        {{ "%.3f"|format(elapsed_time) }}초
+                    </strong>
+                </div>
+            </aside>
+
+        </div>
 
         {% if query %}
-            <p>검색 결과: {{ results|length }}건</p>
-
             {% for doc in results %}
                 <div class="result">
                     <h3>{{ doc.title }}</h3>
                     <p>{{ doc.id }}</p>
+
+                    <p class="score">
+                        Score: {{ "%.4f"|format(doc.score) }}
+                    </p>
+
                     <p>{{ doc.content }}</p>
                 </div>
             {% else %}

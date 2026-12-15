@@ -1,52 +1,70 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f8f9fa;
-    margin: 0;
-}
 
-.container {
-    max-width: 800px;
-    margin: 100px auto;
-    padding: 20px;
-}
-
-h1 {
-    text-align: center;
-    color: #333;
-    font-size: 42px;
-}
-
-form {
+.search-header {
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 24px;
     margin-bottom: 30px;
 }
 
-input {
+.search-form {
+    display: flex;
     flex: 1;
-    padding: 14px;
+    gap: 10px;
+    min-width: 0;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    font-size: 16px;
     border: 1px solid #ccc;
     border-radius: 8px;
-    font-size: 16px;
 }
 
-button {
-    padding: 12px 24px;
-    background-color: #4285f4;
-    color: white;
+.search-form button {
+    padding: 12px 20px;
     border: none;
     border-radius: 8px;
+    background-color: #2563eb;
+    color: white;
     cursor: pointer;
+    white-space: nowrap;
 }
 
-.result {
-    background-color: white;
-    padding: 20px;
-    margin-bottom: 12px;
+.search-stats {
+    min-width: 200px;
+    padding: 14px 18px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 8px;
+    font-size: 13px;
 }
 
-.result h3 {
-    color: #1a0dab;
-    margin-top: 0;
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 4px 0;
+}
+
+.stat-row span {
+    color: #64748b;
+}
+
+.stat-row strong {
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+}
+
+.score {
+    font-size: 13px;
+    color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .search-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
 }
