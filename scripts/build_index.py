@@ -38,9 +38,7 @@ def build_index(dataset_name: str):
 
         # Positional inverted index 생성
         for term, positions in term_positions.items():
-            inverted_index[term].append(
-                [doc_idx, positions]
-            )
+            inverted_index[term].append([doc_idx, positions])
 
     doc_count = len(doc_ids)
     total_tokens = sum(doc_lengths)

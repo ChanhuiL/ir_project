@@ -77,6 +77,6 @@ def evaluate(method, top_k=1000, k1=1.2, b=0.75):
 
 
 if __name__ == "__main__":
-    # evaluate("tfidf")
+    evaluate("tfidf")
     evaluate("bm25")
     evaluate("bm25", k1=1.5, b=0.00)

@@ -12,10 +12,11 @@ def home():
 
     results = []
     elapsed_time = 0.0
+    doc_count = 0
 
     if query:
         start = perf_counter()
-        results = search(query, top_k=index.N)
+        results, doc_count = search(query)
         elapsed_time = perf_counter() - start
 
     return render_template(
@@ -23,7 +24,7 @@ def home():
         query=query,
         results=results,
         total_docs=index.N,
-        result_count=len(results),
+        result_count=doc_count,
         elapsed_time=elapsed_time
     )
 
