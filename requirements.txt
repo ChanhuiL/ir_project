@@ -1,0 +1,4 @@
+Flask
+ir-datasets
+tqdm
+pytrec-eval-terrier
